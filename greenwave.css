@@ -15,7 +15,7 @@
      08  Website design (tabs + wireframe / final)
      09  Website walkthrough (video)
      Utilities     Missing-image placeholder
-     Responsive    Tablet 768–1023px · Mobile up to 767px
+     Responsive    Desktop 1024px+ · Tablet 768–1023px · Mobile up to 767px
      Reduced motion
    ===================================================================== */
 
@@ -58,7 +58,6 @@ body {
 .gw-section {
   max-width: 1400px;
   margin: 0 auto;
-  padding: clamp(72px, 12vw, 140px) clamp(20px, 6vw, 96px);
 }
 .gw-section--dark { max-width: none; background: var(--gw-navy); }
 .gw-section--dark .gw-full-img { max-width: 1400px; margin: 0 auto; }
@@ -112,7 +111,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px clamp(20px, 5vw, 48px);
   pointer-events: none;   /* only the button itself is clickable */
 }
 .gw-back {
@@ -120,13 +118,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
   border: 1px solid rgba(244, 241, 234, 0.25);
   border-radius: 999px;
   background: rgba(44, 54, 71, 0.55);
   backdrop-filter: blur(6px);
   color: var(--gw-cream);
-  font-size: 0.85rem;
   font-weight: 600;
   transition: background 0.25s ease, transform 0.25s ease;
 }
@@ -141,8 +137,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 60vh;
-  min-height: 160px;
   overflow: hidden;
   background: var(--gw-navy);
 }
@@ -162,12 +156,10 @@ body {
   justify-content: center;
   gap: clamp(10px, 2vw, 18px);
   width: 100%;
-  padding: clamp(24px, 6vw, 80px);
   text-align: center;
 }
-.gw-hero__icon { width: 300px; height: auto; margin-bottom: -20px; }
+.gw-hero__icon { height: auto; }
 .gw-title {
-  font-size: 80px;
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.01em;
@@ -175,8 +167,6 @@ body {
   color: var(--gw-cream);
 }
 .gw-tagline {
-  margin-top: -12px;
-  font-size: clamp(1rem, 2vw, 1.35rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gw-cream);
@@ -240,16 +230,13 @@ body {
 .gw-palette {
   max-width: 1600px;
   margin: 0 auto;
-  padding: clamp(56px, 10vw, 110px) clamp(20px, 6vw, 96px);
   background: var(--gw-mist);
 }
 .gw-colors {
   display: flex;
   flex-direction: column;
-  height: 720px;
   overflow: hidden;
   border: 1px solid rgba(44, 54, 71, 0.12);
-  border-radius: 18px;
 }
 
 /* one color band */
@@ -267,7 +254,6 @@ body {
   transition: flex-grow 0.65s var(--gw-ease);
 }
 .gw-color--light { color: var(--gw-navy); }     /* dark text on White / Mist */
-.gw-color.is-active { flex-grow: 5; }
 .gw-color:focus-visible { box-shadow: inset 0 0 0 3px var(--gw-navy); }
 
 .gw-color__label {
@@ -392,22 +378,15 @@ body {
    white on Slate Navy. Change --gw-shade (Base) to adjust tile 1.
    ===================================================================== */
 .gw-logo {
-  padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 96px);
   background: var(--gw-white);
 }
 .gw-logo__title,
 .gw-logo__grid { max-width: 1400px; margin-left: auto; margin-right: auto; }
-.gw-logo__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(12px, 1.6vw, 20px);
-}
+.gw-logo__grid { display: grid; }
 .gw-logo__tile {
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
-  padding: 12%;
   border-radius: 14px;
 }
 .gw-logo__tile--shade { background: var(--gw-shade); }
@@ -424,30 +403,21 @@ body {
    (object-fit: contain), so it is never cropped.
    ===================================================================== */
 .gw-icon {
-  padding: 0 clamp(20px, 6vw, 96px) clamp(48px, 7vw, 88px);
   background: var(--gw-white);
 }
 .gw-icon__title,
 .gw-icon__grid { max-width: 1400px; margin-left: auto; margin-right: auto; }
-.gw-icon__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(12px, 1.6vw, 20px);
-}
+.gw-icon__grid { display: grid; }
 .gw-icon__panel {
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
-  padding: clamp(20px, 3vw, 40px);
   border-radius: 14px;
 }
 .gw-icon__panel--light { background: var(--gw-mist); }
 .gw-icon__panel--dark  { background: var(--gw-navy); }
 .gw-icon__img {
   display: block;
-  width: 80%;
-  height: 80%;
   object-fit: contain;
 }
 
@@ -458,8 +428,6 @@ body {
    ===================================================================== */
 .gw-type {
   max-width: 1560px;
-  padding-left: clamp(16px, 3vw, 48px);
-  padding-right: clamp(16px, 3vw, 48px);
   background: var(--gw-mist);
 }
 
@@ -474,7 +442,6 @@ body {
 .gw-carousel__stage {
   display: grid;            /* all slides share one cell */
   overflow: hidden;
-  border-radius: 12px;
   background: var(--gw-ink);
 }
 .gw-slide {
@@ -493,11 +460,10 @@ body {
 .gw-slide.is-leaving { transform: translateX(-100%); }  /* leaves to the left */
 
 /* progress dots: the active one fills up during the interval */
-.gw-carousel__dots { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.gw-carousel__dots { display: flex; justify-content: center; }
 .gw-carousel__dots:empty { display: none; }
 .gw-dot {
   position: relative;
-  width: 44px;
   height: 4px;
   padding: 0;
   overflow: hidden;
@@ -532,7 +498,6 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 20px;
   border: 0;
   border-radius: 999px;
   background: #dde8e5;
@@ -578,9 +543,7 @@ body {
 /* wireframe + final design side by side */
 .gw-web__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: clamp(20px, 3vw, 40px);
 }
 .gw-web__card { min-width: 0; margin: 0; }
 .gw-web__tag {
@@ -599,7 +562,6 @@ body {
 
 /* full-page designs are tall: the frame scrolls inside itself */
 .gw-web__frame {
-  max-height: min(78vh, 720px);
   overflow-x: hidden;
   overflow-y: auto;
   border: 1px solid rgba(44, 54, 71, 0.12);
@@ -613,8 +575,6 @@ body {
 /* previous / next arrows + counter */
 .gw-web__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: clamp(22px, 3vw, 36px); }
 .gw-web__arrow {
-  width: 46px;
-  height: 46px;
   border: 1.5px solid var(--gw-navy);
   border-radius: 50%;
   background: transparent;
@@ -639,10 +599,8 @@ body {
    09 · WEBSITE WALKTHROUGH (video)
    ===================================================================== */
 .gw-video__wrap {
-  max-width: 1200px;
   margin: 0 auto;
   overflow: hidden;
-  border-radius: 14px;
   background: var(--gw-ink);
   box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
 }
@@ -684,38 +642,112 @@ body {
 
 /* =====================================================================
    RESPONSIVE — standard screen sizes
-   Desktop : 1024px and up (all styles above)
-   Tablet  : 768px – 1023px
-   Mobile  : up to 767px
+   Base styles above = colors, fonts, animations (same on every screen).
+   Sizes and layout live in the three blocks below:
+     Desktop : 1024px and up
+     Tablet  : 768px – 1023px
+     Mobile  : up to 767px
+   Each block uses the same section numbers as the rest of the file.
    ===================================================================== */
+
+/* ---------- Desktop: 1024px and up ---------- */
+@media screen and (min-width: 1024px) {
+  /* 00 top bar */
+  .gw-topbar { padding: 18px clamp(20px, 5vw, 48px); }
+  .gw-back { padding: 10px 18px; font-size: 0.85rem; }
+
+  /* 01 hero */
+  .gw-hero { height: 60vh; min-height: 160px; }
+  .gw-hero__content { padding: clamp(24px, 6vw, 80px); }
+  .gw-hero__icon { width: 300px; margin-bottom: -20px; }
+  .gw-title { font-size: 80px; }
+  .gw-tagline { margin-top: -12px; font-size: clamp(1rem, 2vw, 1.35rem); }
+
+  /* shared sections */
+  .gw-section { padding: clamp(72px, 12vw, 140px) clamp(20px, 6vw, 96px); }
+
+  /* 03 palette */
+  .gw-palette { padding: clamp(56px, 10vw, 110px) clamp(20px, 6vw, 96px); }
+  .gw-colors { height: 720px; border-radius: 18px; }
+  .gw-color.is-active { flex-grow: 5; }
+
+  /* 04 logo: 3 tiles in a row */
+  .gw-logo { padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 96px); }
+  .gw-logo__grid { grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+  .gw-logo__tile { aspect-ratio: 4 / 3; padding: 12%; }
+
+  /* 05 icon: 2 tiles in a row */
+  .gw-icon { padding: 0 clamp(20px, 6vw, 96px) clamp(48px, 7vw, 88px); }
+  .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
+  .gw-icon__panel { aspect-ratio: 4 / 3; padding: clamp(20px, 3vw, 40px); }
+  .gw-icon__img { width: 80%; height: 80%; }
+
+  /* 06 typography */
+  .gw-type { padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
+
+  /* 07 stationery */
+  .gw-carousel__stage { border-radius: 12px; }
+  .gw-carousel__dots { gap: 10px; margin-top: 22px; }
+  .gw-dot { width: 44px; }
+
+  /* 08 website design: wireframe and final side by side */
+  .gw-web__tab { padding: 11px 20px; }
+  .gw-web__grid { grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+  .gw-web__frame { max-height: min(78vh, 720px); }
+  .gw-web__arrow { width: 46px; height: 46px; }
+
+  /* 09 video */
+  .gw-video__wrap { max-width: 1200px; border-radius: 14px; }
+}
 
 /* ---------- Tablet: 768px – 1023px ---------- */
 @media screen and (min-width: 768px) and (max-width: 1023px) {
+  /* 00 top bar */
+  .gw-topbar { padding: 18px clamp(20px, 5vw, 48px); }
+  .gw-back { padding: 10px 18px; font-size: 0.85rem; }
+
   /* 01 hero */
-  .gw-hero { height: 55vh; }
-  .gw-hero__icon { width: 240px; }
+  .gw-hero { height: 55vh; min-height: 160px; }
+  .gw-hero__content { padding: clamp(24px, 6vw, 80px); }
+  .gw-hero__icon { width: 240px; margin-bottom: -20px; }
   .gw-title { font-size: 64px; }
+  .gw-tagline { margin-top: -12px; font-size: clamp(1rem, 2vw, 1.35rem); }
 
   /* shared sections */
   .gw-section { padding: 88px 40px; }
 
   /* 03 palette */
   .gw-palette { padding: 72px 40px; }
-  .gw-colors { height: 660px; }
+  .gw-colors { height: 660px; border-radius: 18px; }
+  .gw-color.is-active { flex-grow: 5; }
 
-  /* 05 icon */
-  .gw-icon__panel { padding: 24px; }
+  /* 04 logo: 3 tiles in a row */
+  .gw-logo { padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 96px); }
+  .gw-logo__grid { grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+  .gw-logo__tile { aspect-ratio: 4 / 3; padding: 12%; }
+
+  /* 05 icon: 2 tiles in a row */
+  .gw-icon { padding: 0 clamp(20px, 6vw, 96px) clamp(48px, 7vw, 88px); }
+  .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
+  .gw-icon__panel { aspect-ratio: 4 / 3; padding: 24px; }
   .gw-icon__img { width: 84%; height: 84%; }
 
   /* 06 typography */
   .gw-type { padding-left: 24px; padding-right: 24px; }
 
-  /* 08 website design */
+  /* 07 stationery */
+  .gw-carousel__stage { border-radius: 12px; }
+  .gw-carousel__dots { gap: 10px; margin-top: 22px; }
+  .gw-dot { width: 44px; }
+
+  /* 08 website design: wireframe and final side by side */
   .gw-web__tab { padding: 10px 16px; }
+  .gw-web__grid { grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
   .gw-web__frame { max-height: min(70vh, 620px); }
+  .gw-web__arrow { width: 46px; height: 46px; }
 
   /* 09 video */
-  .gw-video__wrap { max-width: 100%; }
+  .gw-video__wrap { max-width: 100%; border-radius: 14px; }
 }
 
 /* ---------- Mobile: up to 767px ---------- */
@@ -778,8 +810,7 @@ body {
   .gw-web__arrow { width: 44px; height: 44px; }
 
   /* 09 video */
-  .gw-video__wrap { border-radius: 10px; }
-
+  .gw-video__wrap { max-width: 1200px; border-radius: 10px; }
 }
 
 
